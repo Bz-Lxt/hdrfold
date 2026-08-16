@@ -31,7 +31,7 @@ func canonical(name string) (string, error) {
 		return "", ErrEmptyName
 	}
 	if len(name) > maxNameLen {
-		return "", fmt.Errorf("hdrfold: oversized name: %s", ErrTooLong)
+		return "", fmt.Errorf("hdrfold: oversized name: %w", ErrTooLong)
 	}
 	parts := strings.Split(name, "-")
 	for i, part := range parts {
