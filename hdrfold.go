@@ -8,7 +8,12 @@ import (
 	"unicode"
 )
 
-var ErrEmptyName = errors.New("hdrfold: empty name")
+var (
+	ErrEmptyName = errors.New("hdrfold: empty name")
+	ErrTooLong   = errors.New("hdrfold: name too long")
+)
+
+const maxNameLen = 64
 
 // Header folds HTTP-style names and stores multi-values in insert order.
 type Header struct {
@@ -23,6 +28,9 @@ func New() *Header {
 func canonical(name string) (string, error) {
 	if name == "" {
 		return "", ErrEmptyName
+	}
+	if len(name) > maxNameLen {
+		return "", ErrTooLong
 	}
 	parts := strings.Split(name, "-")
 	for i, part := range parts {
