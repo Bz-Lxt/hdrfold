@@ -2,7 +2,6 @@ package hdrfold
 
 import (
 	"errors"
-	"fmt"
 	"sort"
 	"strings"
 	"sync"
@@ -31,7 +30,7 @@ func canonical(name string) (string, error) {
 		return "", ErrEmptyName
 	}
 	if len(name) > maxNameLen {
-		return "", fmt.Errorf("hdrfold: oversized name: %s", ErrTooLong)
+		return "", ErrTooLong
 	}
 	parts := strings.Split(name, "-")
 	for i, part := range parts {
