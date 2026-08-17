@@ -98,6 +98,9 @@ func (h *Header) Names() []string {
 
 func (h *Header) Merge(other *Header) {
 	if other == nil {
+		h.mu.Lock()
+		h.vals = make(map[string][]string)
+		h.mu.Unlock()
 		return
 	}
 	other.mu.Lock()
