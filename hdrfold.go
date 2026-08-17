@@ -58,6 +58,18 @@ func (h *Header) Add(name, value string) error {
 	return nil
 }
 
+// AddMany appends every value under the same folded name.
+func (h *Header) AddMany(name string, values ...string) error {
+	canon, err := canonical(name)
+	if err != nil {
+		return err
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.vals[canon] = append(h.vals[canon], values...)
+	return nil
+}
+
 func (h *Header) Get(name string) string {
 	canon, err := canonical(name)
 	if err != nil {
