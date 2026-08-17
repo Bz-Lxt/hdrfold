@@ -2,6 +2,7 @@ package hdrfold
 
 import (
 	"errors"
+	"runtime"
 	"sort"
 	"strings"
 	"sync"
@@ -65,8 +66,12 @@ func (h *Header) AddMany(name string, values ...string) error {
 		return err
 	}
 	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.vals[canon] = append(h.vals[canon], values...)
+	cur := h.vals[canon]
+	h.mu.Unlock()
+	runtime.Gosched()
+	h.mu.Lock()
+	h.vals[canon] = append(cur, values...)
+	h.mu.Unlock()
 	return nil
 }
 
