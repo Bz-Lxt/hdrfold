@@ -95,3 +95,22 @@ func (h *Header) Names() []string {
 	sort.Strings(out)
 	return out
 }
+
+func (h *Header) Merge(other *Header) {
+	if other == nil {
+		return
+	}
+	other.mu.Lock()
+	copied := make(map[string][]string, len(other.vals))
+	for name, vs := range other.vals {
+		item := make([]string, len(vs))
+		copy(item, vs)
+		copied[name] = item
+	}
+	other.mu.Unlock()
+	for name, vs := range copied {
+		for _, v := range vs {
+			_ = h.Add(name, v)
+		}
+	}
+}
